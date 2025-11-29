@@ -2,7 +2,7 @@ import telebot
 import json
 import requests
 
-bot = telebot.TeleBot('8592262509:AAEKYGxh22V7wFnnmJo9PkmVR-cFhK9Zmlo') # @WheaserShowerBot
+bot = telebot.TeleBot('8592262509:AAEKYGxh22V7wFnnmJo9PkmVR-cFhK9Zmlo')
 Weather_API = '6cc02761cac710f89972fcf5983ce495'
 
 @bot.message_handler(commands=['start'])
@@ -11,7 +11,7 @@ def send_welcome(message):
 
 @bot.message_handler(content_types=['text'])
 def get_weather(message):
-    city = message.text.strip()
+    city = message.text.strip().lower()
     weather = requests.get(f'https://api.openweathermap.org/data/2.5/weather?q={city}&appid={Weather_API}&units=metric&lang=ru')
     data = json.loads(weather.text)
     bot.reply_to(t'Погода в текущем городе {city}: {data["main"]["temp"]}')
